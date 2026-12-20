@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GateCraft (Lite) — Digital Logic Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">GC</span>
+    <span class="brand-name">GateCraft (Lite)</span>
+    <span class="brand-sub">Digital Logic Simulator</span>
+  </div>
+  <div class="topbar-stats">
+    <span class="stat"><span class="stat-label">GATES</span><span class="stat-value" id="stat-gates">0</span></span>
+    <span class="stat"><span class="stat-label">WIRES</span><span class="stat-value" id="stat-wires">0</span></span>
+    <span class="stat"><span class="stat-label">TICK</span><span class="stat-value" id="stat-tick">0</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="palette">
+    <div class="panel-title">COMPONENTS</div>
+    <button class="comp-btn" data-type="AND" title="AND gate">AND</button>
+    <button class="comp-btn" data-type="OR" title="OR gate">OR</button>
+    <button class="comp-btn" data-type="NOT" title="NOT gate">NOT</button>
+    <button class="comp-btn" data-type="XOR" title="XOR gate">XOR</button>
+    <button class="comp-btn" data-type="TOGGLE" title="Toggle input">TOGGLE</button>
+    <button class="comp-btn" data-type="LED" title="LED output">LED</button>
+    <button class="comp-btn" data-type="CLOCK" title="Clock pulse (optional)">CLOCK</button>
+    <div class="panel-title">TOOLS</div>
+    <button class="tool-btn" id="btn-select">Select</button>
+    <button class="tool-btn" id="btn-delete">Delete</button>
+    <button class="tool-btn" id="btn-clear">Clear Board</button>
+    <div class="hint" id="hint">Click a component, then click the grid to place it.</div>
+  </aside>
+
+  <main class="board-wrap">
+    <div class="board-scroll">
+      <div class="board" id="board">
+        <svg class="wires" id="wires" width="100%" height="100%"></svg>
+        <div class="gates-layer" id="gates-layer"></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side">
+    <div class="panel-title">SIMULATION</div>
+    <div class="sim-row">
+      <button class="btn btn-primary" id="btn-play">Play</button>
+      <button class="btn" id="btn-pause">Pause</button>
+      <button class="btn" id="btn-step">Step</button>
+    </div>
+    <label class="field">
+      <span>Tick Speed (ticks/s)</span>
+      <input type="range" id="speed" min="1" max="20" value="4" />
+      <span class="speed-val" id="speed-val">4</span>
+    </label>
+    <div class="panel-title">PRESETS</div>
+    <button class="btn" id="btn-preset-sr">Load SR-Latch</button>
+    <button class="btn" id="btn-preset-ha">Load Half Adder</button>
+    <div class="panel-title">SAVE / LOAD</div>
+    <button class="btn" id="btn-export">Export JSON</button>
+    <button class="btn" id="btn-import">Import JSON</button>
+    <input type="file" id="file-input" accept="application/json" hidden />
+    <div class="status" id="status">Ready.</div>
+  </aside>
+</div>
+
+<footer class="footbar">
+  <span>Fixed 40px grid · double-buffered tick engine · auto-save to localStorage</span>
+  <span id="autosave">—</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
